@@ -1,27 +1,43 @@
 {
-  "name": "web",
+  "name": "dera-taxi",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "tsx scripts/seed-db.ts",
+    "seed:dev": "MONGODB_URI=mongodb://localhost:27017 MONGODB_DB=dera_taxi tsx scripts/seed-db.ts",
+    "test:db": "tsx scripts/test-connection.ts",
+    "test:db:dev": "MONGODB_URI=mongodb://localhost:27017 MONGODB_DB=dera_taxi tsx scripts/test-connection.ts",
+    "test:crud": "tsx scripts/test-crud-operations.ts",
+    "create:dummy": "tsx scripts/create-dummy-booking.ts",
+    "create:admin": "tsx scripts/create-admin-user.ts"
   },
   "dependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/node-fetch": "^2.6.13",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.3",
+    "jose": "^6.1.0",
+    "mongodb": "^6.20.0",
+    "next": "15.5.3",
+    "node-fetch": "^3.3.2",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.3"
+    "zod": "^4.1.11"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.5.3",
-    "@eslint/eslintrc": "^3"
+    "tailwindcss": "^4",
+    "tsx": "^4.7.0",
+    "typescript": "^5"
   }
 }
